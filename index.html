@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Casa Azahar · Hotel boutique en Málaga (demo)</title>
+  <meta name="description" content="Demo de web animada para un hotel boutique ficticio en la Costa del Sol.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top" id="top">
+    <a class="brand" href="#">Casa <em>Azahar</em></a>
+    <nav class="nav">
+      <a href="#habitaciones">Habitaciones</a>
+      <a href="#directa">Reserva directa</a>
+    </nav>
+    <a class="btn btn-glass" href="#reservar">Reservar <span class="arrow" aria-hidden="true">→</span></a>
+  </header>
+
+  <!-- Recorrido: el scroll controla la reproducción de los clips -->
+  <section class="world" id="recorrido">
+    <div class="stage">
+      <!-- Un <video> por clip. data-src es el archivo; se carga entero para poder hacer scroll fluido. -->
+      <video muted playsinline preload="auto" data-src="media/paseo-1.mp4"></video>
+      <video muted playsinline preload="auto" data-src="media/paseo-2.mp4"></video>
+      <video muted playsinline preload="auto" data-src="media/paseo-3.mp4"></video>
+      <div class="shade"></div>
+
+      <!-- Cada parada va con --i: el orden en que aparecen sus elementos -->
+      <div class="stop" data-at="0">
+        <p class="eyebrow" style="--i:0">Hotel boutique · Málaga</p>
+        <h1 style="--i:1">Casa <em>Azahar</em></h1>
+        <p class="sub" style="--i:2">Doce habitaciones frente al Mediterráneo, a cinco minutos de la playa.</p>
+        <div class="actions" style="--i:3">
+          <a class="btn btn-primary" href="#reservar">Reservar estancia <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#" data-go="1">Descubrir <span class="arrow down" aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <div class="stop" data-at="1">
+        <p class="eyebrow" style="--i:0">Bienvenida</p>
+        <h2 style="--i:1">Cruzas el arco y el <em>mar</em> te espera</h2>
+        <p class="sub" style="--i:2">Te recibimos con una copa fría y las puertas abiertas al Mediterráneo.</p>
+        <div class="actions" style="--i:3">
+          <a class="btn btn-ghost" href="#" data-go="2">Salir a la terraza <span class="arrow down" aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <div class="stop" data-at="2">
+        <p class="eyebrow" style="--i:0">Terraza</p>
+        <h2 style="--i:1">El día se despide <em>frente al mar</em></h2>
+        <p class="sub" style="--i:2">Piscina infinita, tumbonas y el atardecer más largo de la Costa del Sol.</p>
+        <div class="actions" style="--i:3">
+          <a class="btn btn-ghost" href="#" data-go="3">Ver la casa <span class="arrow down" aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <div class="stop" data-at="3">
+        <p class="eyebrow" style="--i:0">Casa Azahar</p>
+        <h2 style="--i:1">Tu casa a <em>pie de mar</em></h2>
+        <p class="sub" style="--i:2">Doce habitaciones, una piscina infinita y las olas a sesenta pasos.</p>
+        <div class="actions" style="--i:3">
+          <a class="btn btn-primary" href="#reservar">Reservar estancia <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#habitaciones">Ver habitaciones <span class="arrow down" aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true"><span>Desliza</span><i></i></div>
+      <ol class="dots" aria-label="Paradas del recorrido"></ol>
+      <div class="loader" aria-live="polite">Cargando recorrido…</div>
+    </div>
+  </section>
+
+  <main>
+    <section class="block reveal" id="habitaciones">
+      <p class="eyebrow dark">Habitaciones</p>
+      <h2>Pocas, y <em>cuidadas</em></h2>
+      <div class="cards">
+        <article>
+          <span class="num">01</span>
+          <h3>Patio</h3>
+          <p>Terraza privada con vistas al jardín de naranjos.</p>
+          <span class="price">Desde 160 € / noche</span>
+        </article>
+        <article>
+          <span class="num">02</span>
+          <h3>Mar</h3>
+          <p>Balcón frente al Mediterráneo y desayuno incluido.</p>
+          <span class="price">Desde 220 € / noche</span>
+        </article>
+        <article>
+          <span class="num">03</span>
+          <h3>Azotea</h3>
+          <p>La suite del último piso, con bañera exterior.</p>
+          <span class="price">Desde 340 € / noche</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="band" aria-label="La casa">
+      <img src="media/fachada.webp" alt="Fachada de piedra clara de Casa Azahar con un gran arco de entrada junto a la piscina" loading="lazy">
+      <p class="band-text reveal">Piedra clara, madera y <em>el mar a cinco minutos</em>.</p>
+    </section>
+
+    <section class="block reveal" id="directa">
+      <p class="eyebrow dark">Reserva directa</p>
+      <h2>Sin comisiones, con <em>mejor precio</em></h2>
+      <ul class="perks">
+        <li><b>Mejor tarifa</b><span>Siempre por debajo de los portales de reserva.</span></li>
+        <li><b>Copa de bienvenida</b><span>Para brindar por la llegada, en la terraza.</span></li>
+        <li><b>Cancelación flexible</b><span>Gratis hasta 48 horas antes.</span></li>
+      </ul>
+    </section>
+
+    <section class="final" id="reservar">
+      <img src="media/hotel.webp" alt="" loading="lazy">
+      <div class="final-inner reveal">
+        <h2>Tu habitación frente al mar <em>te espera</em></h2>
+        <a class="btn btn-primary btn-lg" href="#">Consultar disponibilidad <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Casa Azahar es un hotel ficticio. Esta web es una demo de diseño.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
