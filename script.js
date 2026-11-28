@@ -23,17 +23,40 @@
   const within = (ms, p) => Promise.race([p, new Promise((ok) => setTimeout(ok, ms))]);
   const status = (txt) => { loader.textContent = `Cargando recorrido… ${txt}`; };
 
+  // Progreso de descarga de cada clip (0 a 1) y porcentaje global que se enseña en la pantalla de carga
+  const progress = new Array(N).fill(0);
+  const showProgress = () => status(`${Math.round((progress.reduce((a, b) => a + b, 0) / N) * 100)}%`);
+
+  // Descarga un clip entero contando los bytes, para poder enseñar un porcentaje real
+  async function fetchBlob(url, i) {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(res.status);
+    const total = Number(res.headers.get('content-length')) || 0;
+    if (!res.body || !total) {
+      const blob = await res.blob();
+      progress[i] = 1; showProgress();
+      return blob;
+    }
+    const reader = res.body.getReader();
+    const parts = [];
+    let got = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      parts.push(value);
+      got += value.length;
+      progress[i] = got / total; showProgress();
+    }
+    return new Blob(parts, { type: 'video/mp4' });
+  }
+
   async function load(video, i) {
-    status(`${i + 1}/${N}`);
     try {
-      const res = await fetch(video.dataset.src);
-      status(`${i + 1}/${N} · descargando`);
-      video.src = URL.createObjectURL(await res.blob());
+      video.src = URL.createObjectURL(await fetchBlob(video.dataset.src, i));
     } catch {
-      status(`${i + 1}/${N} · descarga directa`);
       video.src = video.dataset.src;
     }
-    status(`${i + 1}/${N} · preparando`);
+    progress[i] = 1;
     await within(6000, new Promise((ok) => {
       if (video.readyState >= 2) return ok();
       ['loadeddata', 'canplay', 'error'].forEach((ev) => video.addEventListener(ev, ok, { once: true }));
@@ -42,15 +65,16 @@
     try { await within(1500, video.play()); video.pause(); } catch {}
     try { video.currentTime = 0; } catch {}
     ready[i] = true;
-    if (i === 0) loader.classList.add('done');
   }
 
-  (async () => {
-    for (let i = 0; i < N; i++) {
-      try { await load(videos[i], i); }
-      catch (e) { status(`error: ${e.message}`); }
-    }
-  })();
+  // Los clips se descargan a la vez y la pantalla de carga se quita cuando están todos:
+  // si no, al hacer scroll rápido se llegaba a un clip aún sin descargar y se veía negro.
+  // Salvavidas: si algo va muy lento (45 s), se abre igualmente con lo que haya.
+  showProgress();
+  const hideLoader = () => loader.classList.add('done');
+  setTimeout(hideLoader, 45000);
+  Promise.all(videos.map((v, i) => load(v, i).catch(() => { progress[i] = 1; })))
+    .then(hideLoader);
 
   // Ir a una parada del recorrido (puntos laterales y botones con data-go)
   function goTo(i) {
@@ -98,7 +122,9 @@
     const i = Math.min(Math.floor(p), N - 1);
     const t = p - i;
 
-    videos.forEach((v, k) => v.classList.toggle('on', k === i));
+    // Si el clip de esta parada aún no está listo, se queda en pantalla el último que sí lo está (nunca negro)
+    const shown = ready[i] ? i : ready.lastIndexOf(true, i);
+    videos.forEach((v, k) => v.classList.toggle('on', k === shown));
 
     const v = videos[i];
     if (ready[i] && v.duration) {
